@@ -1,4 +1,16 @@
 ```cs
+public void ConfigureServices(IServiceCollection services)
+{
+    var dataAdapter = new OrderDataAdapter(true, true, null);
+    services.AddOdataToEntityMvc(dataAdapter.BuildEdmModelFromEfCoreModel());
+}
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+{
+    app.UseMvc(routes => routes.AddOdataToEntityRoute());
+}
+```
+
+```cs
 [Route("api/[controller]")]
 public sealed class OrdersController
 {
