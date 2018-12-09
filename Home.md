@@ -1,1 +1,2 @@
-Welcome to the OdataToEntity wiki!
+* [Asp .net core](https://github.com/voronov-maxim/OdataToEntity/wiki/Asp-.net-core)
+* [Many-to-many relationships(without CLR class for join table)](https://github.com/voronov-maxim/OdataToEntity/wiki/Many-to-many-relationships-(without-CLR-class-for-join-table))
