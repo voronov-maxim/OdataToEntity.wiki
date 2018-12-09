@@ -1,0 +1,21 @@
+```cs
+[Route("api/[controller]")]
+public sealed class OrdersController
+{
+    private readonly IHttpContextAccessor _httpContextAccessor;
+
+    public OrdersController(IHttpContextAccessor httpContextAccessor)
+    {
+        _httpContextAccessor = httpContextAccessor;
+    }
+    [HttpGet]
+    public async Task<ODataResult<Model.Order>> Get()
+    {
+        var parser = new OeAspQueryParser(_httpContextAccessor.HttpContext);
+        Model.OrderContext orderContext = parser.GetDbContext<Model.OrderContext>();
+        IAsyncEnumerable<Model.Order> orders = parser.ExecuteReader<Model.Order>(orderContext.Orders.Where(o => o.Id > 0));
+        List<Model.Order> orderList = await orders.OrderBy(o => o.Id).ToList();
+        return parser.OData(orderList);
+    }
+}
+```
