@@ -1,3 +1,6 @@
+Client Microsoft.OData.Client - test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspClient.  
+Server Asp .net core - test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspServer.  
+Server Asp mvc .net core - test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspMvcServer.  
 ```cs
 public void ConfigureServices(IServiceCollection services)
 {
