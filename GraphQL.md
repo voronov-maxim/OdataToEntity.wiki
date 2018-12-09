@@ -30,7 +30,7 @@ Console.WriteLine(json);
 GraphQL query translate to OData query:  
 `Human?$filter=Id eq '1'&$select=Name&$expand=Friends($select=Name;$expand=AppearsIn($select=Name))`
 
-OData query translate SQL:
+OData query translate to SQL (SQLite):
 ```sql
 SELECT
 "h"."Name" AS "Item1",
