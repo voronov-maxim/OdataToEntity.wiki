@@ -8,4 +8,4 @@ var response = new MemoryStream();
 //Execute sored procedure
 await parser.ExecuteGetAsync(new Uri("http://dummy/dbo.GetOrders(name='Order 1',id=1,status=null)"), OeRequestHeaders.JsonDefault, response, CancellationToken.None);
 ```
-If procedure name different from method name use attrubute Description("dbo.GetOrders") on method data context.
+Data context method mapped to stored procedure must decorate DescriptionAttribute contains procedure name. For db function description must ending parenthesis ([Description("dbo.ResetDb()")]).
