@@ -5,8 +5,11 @@ public static IEnumerable<Order> BoundFunction(Db.OeBoundFunctionParameter<Custo
 {
     OrderContext orderContext = boundParameter.CreateDataContext<OrderContext>();
 
+    //apply query part before bound function - Customers('RU',1)
     IQueryable<Customer> customers = boundParameter.ApplyFilter(orderContext.Customers, orderContext);
     IQueryable<Order> orders = customers.SelectMany(c => c.Orders).Where(o => orderNames.Contains(o.Name));
+
+    //apply query part after bound function - $expand=Customer,Items&$select=Name
     IQueryable result = boundParameter.ApplySelect(orders, orderContext);
     List<Order> orderList = boundParameter.Materialize(result).ToList().GetAwaiter().GetResult();
 
