@@ -3,6 +3,7 @@ Data context method mapped to bound function must decorate OeBoundFunctionAttrib
 [Db.OeBoundFunction(CollectionFunctionName = "BoundFunctionCollection", SingleFunctionName = "BoundFunctionSingle")]
 public static IEnumerable<Order> BoundFunction(Db.OeBoundFunctionParameter<Customer, Order> boundParameter, IEnumerable<String> orderNames)
 {
+    //create DbContext
     OrderContext orderContext = boundParameter.CreateDataContext<OrderContext>();
 
     //apply query part before bound function - Customers('RU',1)
