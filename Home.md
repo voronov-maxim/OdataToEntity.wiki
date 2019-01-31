@@ -3,6 +3,7 @@
 * [Get expression tree from query string](https://github.com/voronov-maxim/OdataToEntity/wiki/Get-expression-tree-from-query-string)
 * [GraphQL](https://github.com/voronov-maxim/OdataToEntity/wiki/GraphQL)
 * [Many-to-many relationships(without CLR class for join table)](https://github.com/voronov-maxim/OdataToEntity/wiki/Many-to-many-relationships-(without-CLR-class-for-join-table))
+* [Map .net method to bound function](https://github.com/voronov-maxim/OdataToEntity/wiki/Map-.net-method-to-bound-function)
 * [OData batch request](https://github.com/voronov-maxim/OdataToEntity/wiki/OData-batch-request)
 * [Project structure](https://github.com/voronov-maxim/OdataToEntity/wiki/Project-structure)
 * [Server Driven Paging](https://github.com/voronov-maxim/OdataToEntity/wiki/Server-Driven-Paging)
