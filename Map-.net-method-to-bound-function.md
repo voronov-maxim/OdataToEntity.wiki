@@ -6,7 +6,7 @@ public static IEnumerable<Order> BoundFunction(Db.OeBoundFunctionParameter<Custo
     //create DbContext
     OrderContext orderContext = boundParameter.CreateDataContext<OrderContext>();
 
-    //apply query part before bound function - Customers('RU',1)
+    //apply query part before bound function - Customers/$filter(Sex eq 'Female')
     IQueryable<Customer> customers = boundParameter.ApplyFilter(orderContext.Customers, orderContext);
     IQueryable<Order> orders = customers.SelectMany(c => c.Orders).Where(o => orderNames.Contains(o.Name));
 
@@ -19,7 +19,7 @@ public static IEnumerable<Order> BoundFunction(Db.OeBoundFunctionParameter<Custo
 }
 ```
 Invoke bound collection of entities without advertised namespace
-> Customers/BoundFunctionCollection(orderNames=['Order 1','Order 2'])?$expand=Customer,Items&$select=Name
+> Customers/$filter(Sex eq 'Female')/BoundFunctionCollection(orderNames=['Order 1','Order 2'])?$expand=Customer,Items&$select=Name
 
 Invoke bound to entity
 > Customers('RU',1)/OdataToEntity.Test.Model.BoundFunctionSingle(orderNames=['Order 1','Order 2'])?$expand=Customer,Items&$select=Name
