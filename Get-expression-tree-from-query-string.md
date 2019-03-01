@@ -3,7 +3,7 @@ var optionsBuilder = new DbContextOptionsBuilder<OrderContext>();
 optionsBuilder = optionsBuilder.UseSqlServer(@"Server=.\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes");
 var orderContext = new OrderContext(optionsBuilder.Options);
 
-IEdmModel edmModel = new OrderDataAdapter(false, true, "test").BuildEdmModel();
+IEdmModel edmModel = new OrderDataAdapter().BuildEdmModel();
 var queryExression = new OeQueryExpression(edmModel, "Customers?$filter=Address gt 'London'&$expand=Orders&$orderby=Country,Id");
 Expression expression = queryExression.GetExpression(orderContext);
 //$expand=Orders translate to Tuple<Customer, Order>
