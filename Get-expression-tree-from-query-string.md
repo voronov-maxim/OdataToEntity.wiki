@@ -1,4 +1,4 @@
-Source data context
+Data source data context
 
 ```c#
 var optionsBuilder = new DbContextOptionsBuilder<OrderContext>();
@@ -15,7 +15,7 @@ IQueryable<Tuple<Customer, Order>> query = orderContext.Customers.AsQueryable().
 List<Customer> customers = await queryExression.Materialize<Customer>(query).ToList();
 ```
 
-Source IQueryable<T>, cannot use $expand
+Data source IQueryable<T>, cannot use $expand
 ```c#
 var optionsBuilder = new DbContextOptionsBuilder<OrderContext>();
 optionsBuilder = optionsBuilder.UseSqlServer(@"Server=.\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes");
