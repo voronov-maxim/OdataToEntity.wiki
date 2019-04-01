@@ -1,5 +1,5 @@
 [About model bound attributes](http://odata.github.io/WebApi/#13-01-modelbound-attribute)  
-Support Page, Count, OrderBy, Filter, Select, Expand attributes.
+Support Page, Count, OrderBy, Filter, Select, Expand attributes.  
 When used model bound, MUST BE disabled query cache.
 
 **Model Bound attribute APIs**
