@@ -8,8 +8,7 @@ var optionsBuilder = new DbContextOptionsBuilder<Model.OrderContext>();
 optionsBuilder = optionsBuilder.UseSqlServer(@"Server=.\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
 
 //Create adapter data access, where OrderContext your DbContext
-//For model bound query cache MUST BY disabled
-var dataAdapter = new OeEfCoreDataAdapter<Model.OrderContext>(optionsBuilder.Options, new Cache.OeQueryCache(false));
+var dataAdapter = new OeEfCoreDataAdapter<Model.OrderContext>(optionsBuilder.Options);
 //Build OData Edm Model
 EdmModel edmModel = dataAdapter.BuildEdmModel();
 //Create model bound provider from attributes
@@ -31,8 +30,7 @@ var optionsBuilder = new DbContextOptionsBuilder<Model.OrderContext>();
 optionsBuilder = optionsBuilder.UseSqlServer(@"Server=.\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
 
 //Create adapter data access, where OrderContext your DbContext
-//For model bound query cache MUST BY disabled
-var dataAdapter = new OeEfCoreDataAdapter<Model.OrderContext>(optionsBuilder.Options, new Cache.OeQueryCache(false));
+var dataAdapter = new OeEfCoreDataAdapter<Model.OrderContext>(optionsBuilder.Options);
 //Build OData Edm Model
 EdmModel edmModel = dataAdapter.BuildEdmModel();
 
