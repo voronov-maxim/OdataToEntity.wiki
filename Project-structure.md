@@ -9,5 +9,6 @@ Server Asp .net core - *test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspServer
 Server Asp mvc .net core - *test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspMvcServer*.  
 GraphQL tests - *test\OdataToEntity.Test.GraphQL*.
 
-Script create Sql Server database - *\test\OdataToEntity.Test.EfCore.SqlServer\script.sql*.  
-Script create PostgreSql database - *\test\OdataToEntity.Test.EfCore.PostgreSql\script.sql*.  
+Script create Sql Server OdataToEntity database - *\test\OdataToEntity.Test\sql_scripts\sqlserver.sql*.  
+Script create PostgreSql OdataToEntity database - *\test\OdataToEntity.Test\sql_scripts\postgresql.sql*.  
+Script create MySql OdataToEntity database - *\test\OdataToEntity.Test\sql_scripts\mysql.sql*.  
