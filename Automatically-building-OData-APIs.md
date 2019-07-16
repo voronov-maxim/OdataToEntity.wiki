@@ -33,3 +33,5 @@ public void Configure(IApplicationBuilder app)
     app.UseMvcWithDefaultRoute();
 }
 ```
+Example implementation http server - \test\OdataToEntity.Test.DynamicDataContext.AspServer  
+Solution file - \sln\OdataToEntity.Test.DynamicDataContext.sln
