@@ -1,3 +1,5 @@
+For create server from only connection string, add reference to project \source\OdataToEntity.EfCore.DynamicDataContext
+
 * Sql Server
 ```cs
 public void Configure(IApplicationBuilder app)
