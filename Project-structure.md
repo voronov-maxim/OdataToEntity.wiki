@@ -4,6 +4,7 @@ Data context adapter Entity Framework 6.2 - *source\OdataToEntity.Ef6*.
 Data context adapter Linq2Db - *source\OdataToEntity.Linq2Db*.  
 Routing, middleware, action result - *source\OdataToEntity.AspNetCore*.  
 GraphQL - *source\OdataToEntity.GraphQL*.  
+Dynamic data context - *source\OdataToEntity.EfCore.DynamicDataContext*
 Client Microsoft.OData.Client - *test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspClient*.  
 Server Asp .net core - *test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspServer*.  
 Server Asp mvc .net core - *test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspMvcServer*.  
