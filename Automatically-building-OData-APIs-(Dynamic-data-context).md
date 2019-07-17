@@ -32,3 +32,19 @@ public void Configure(IApplicationBuilder app)
 ```
 Example implementation http server - \test\OdataToEntity.Test.DynamicDataContext.AspServer  
 Solution file - \sln\OdataToEntity.Test.DynamicDataContext.sln
+
+Http server configuration is done through the [appsettings.json](https://github.com/voronov-maxim/OdataToEntity/blob/master/test/OdataToEntity.Test.DynamicDataContext.AspServer/appsettings.json) file.
+```json
+  "OdataToEntity": {
+    "BasePath" :  "api",
+    "Provider": "sqlserver",
+    "ConnectionString": "Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;",
+    "UseRelationalNulls": true,
+    "InformationSchemaMappingFileName": "InformationSchemaMapping.json"
+  }
+```
+"BasePath" - is the base path in the server URL.  
+"Provider" - database type, possible values mysql, postgresql, sqlserver.  
+"ConnectionString" - connection string to the database.
+"UseRelationalNulls" - indicates whether or not to use relational database semantics when comparing null values.
+"InformationSchemaMappingFileName" - custom mapping the database to the OData schema.
