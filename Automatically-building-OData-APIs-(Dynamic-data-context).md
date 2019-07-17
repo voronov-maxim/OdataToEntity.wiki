@@ -30,9 +30,8 @@ public void Configure(IApplicationBuilder app)
         app.DynamicMiddleware("/api", providerSchema, null);
 }
 ```
-Example implementation http server - \test\OdataToEntity.Test.DynamicDataContext.AspServer  
-Solution file - \sln\OdataToEntity.Test.DynamicDataContext.sln
-
+Solution file - \sln\OdataToEntity.Test.DynamicDataContext.sln  
+Example implementation http server - \test\OdataToEntity.Test.DynamicDataContext.AspServer.  
 Http server configuration is done through the [appsettings.json](https://github.com/voronov-maxim/OdataToEntity/blob/master/test/OdataToEntity.Test.DynamicDataContext.AspServer/appsettings.json) file.
 ```json
   "OdataToEntity": {
@@ -50,3 +49,38 @@ Http server configuration is done through the [appsettings.json](https://github.
 "InformationSchemaMappingFileName" - custom mapping the database to the OData schema.
 
 For additional customization of tables and foreign keys names, used [InformationSchemaMapping.json](https://github.com/voronov-maxim/OdataToEntity/blob/master/test/OdataToEntity.Test.DynamicDataContext.AspServer/InformationSchemaMapping.json) file is a serialized class [InformationSchemaMapping](https://github.com/voronov-maxim/OdataToEntity/blob/master/source/OdataToEntity.EfCore.DynamicDataContext/InformationSchema/TableMapping.cs).
+
+An example for use in your code
+```cs
+//Load our schema mappings (optional)
+InformationSchemaMapping informationSchemaMapping = GetMappings();
+
+//Configure context
+var optionsBuilder = new DbContextOptionsBuilder<DynamicDbContext>();
+optionsBuilder = optionsBuilder.UseSqlServer("Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
+
+IEdmModel dynamicEdmModel;
+//create database schema
+using (ProviderSpecificSchema providerSchema = new SqlServerSchema(optionsBuilder.Options))
+using (var metadataProvider = providerSchema.CreateMetadataProvider(informationSchemaMapping))
+{
+    //create ef entity types manager
+    DynamicTypeDefinitionManager typeDefinitionManager = DynamicTypeDefinitionManager.Create(metadataProvider);
+    //Create adapter data access
+    var dataAdapter = new DynamicDataAdapter(typeDefinitionManager);
+    //Build OData edm model
+    dynamicEdmModel = dataAdapter.BuildEdmModel(metadataProvider);
+}
+
+//Create query parser
+var parser = new OeParser(new Uri("http://dummy"), dynamicEdmModel);
+//Query
+var uri = new Uri("http://dummy/Orders?$expand=Customer,Items&$orderby=Id");
+//The result of the query
+var stream = new MemoryStream();
+//Execute query
+await parser.ExecuteGetAsync(uri, OeRequestHeaders.JsonDefault, stream, CancellationToken.None);
+stream.Position = 0;
+//Get result as string
+Console.WriteLine(new StreamReader(stream).ReadToEnd());
+```
