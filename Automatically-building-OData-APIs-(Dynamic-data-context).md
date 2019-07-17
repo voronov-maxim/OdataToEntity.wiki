@@ -43,8 +43,10 @@ Http server configuration is done through the [appsettings.json](https://github.
     "InformationSchemaMappingFileName": "InformationSchemaMapping.json"
   }
 ```
-"BasePath" - is the base path in the server URL.  
+"BasePath" - base path in the server URL.  
 "Provider" - database type, possible values mysql, postgresql, sqlserver.  
-"ConnectionString" - connection string to the database.
-"UseRelationalNulls" - indicates whether or not to use relational database semantics when comparing null values.
+"ConnectionString" - connection string to the database.  
+"UseRelationalNulls" - indicates whether or not to use relational database semantics when comparing null values.  
 "InformationSchemaMappingFileName" - custom mapping the database to the OData schema.
+
+For additional customization of tables and foreign keys names, used [InformationSchemaMapping.json](https://github.com/voronov-maxim/OdataToEntity/blob/master/test/OdataToEntity.Test.DynamicDataContext.AspServer/InformationSchemaMapping.json) file is a serialized class [InformationSchemaMapping](https://github.com/voronov-maxim/OdataToEntity/blob/master/source/OdataToEntity.EfCore.DynamicDataContext/InformationSchema/TableMapping.cs).
