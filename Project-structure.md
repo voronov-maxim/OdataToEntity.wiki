@@ -9,7 +9,7 @@ Client Microsoft.OData.Client - *test\OdataToEntity.Test.Asp\OdataToEntity.Test.
 Server Asp .net core - *test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspServer*.  
 Server Asp mvc .net core - *test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspMvcServer*.  
 GraphQL tests - *test\OdataToEntity.Test.GraphQL*.  
-Dynamic data context test - *test\OdataToEntity.Test.DynamicDataContext*.  
+Dynamic data context tests - *test\OdataToEntity.Test.DynamicDataContext*.  
 Dynamic data context http server - *test\OdataToEntity.Test.DynamicDataContext.AspServer*.
 
 Script create Sql Server OdataToEntity database - *\test\OdataToEntity.Test\sql_scripts\sqlserver.sql*.  
