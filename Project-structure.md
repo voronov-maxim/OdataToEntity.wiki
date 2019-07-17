@@ -1,4 +1,4 @@
-Library *source/OdataEntity*.  
+Library *source\OdataEntity*.  
 Data context adapter Entity Framework Core - *source\OdataToEntity.EfCore*.  
 Data context adapter Entity Framework 6.2 - *source\OdataToEntity.Ef6*.  
 Data context adapter Linq2Db - *source\OdataToEntity.Linq2Db*.  
