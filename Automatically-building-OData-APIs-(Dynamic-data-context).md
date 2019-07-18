@@ -1,5 +1,5 @@
+**ASP.NET Core Middleware**  
 For create server from only connection string, add reference to project \source\OdataToEntity.EfCore.DynamicDataContext
-
 * Sql Server
 ```cs
 public void Configure(IApplicationBuilder app)
@@ -30,6 +30,8 @@ public void Configure(IApplicationBuilder app)
         app.DynamicMiddleware("/api", providerSchema, null);
 }
 ```
+
+**HTTP server**  
 Solution file - \sln\OdataToEntity.Test.DynamicDataContext.sln  
 Example implementation http server - \test\OdataToEntity.Test.DynamicDataContext.AspServer.  
 Http server configuration is done through the [appsettings.json](https://github.com/voronov-maxim/OdataToEntity/blob/master/test/OdataToEntity.Test.DynamicDataContext.AspServer/appsettings.json) file.
@@ -48,9 +50,9 @@ Http server configuration is done through the [appsettings.json](https://github.
 "UseRelationalNulls" - indicates whether or not to use relational database semantics when comparing null values.  
 "InformationSchemaMappingFileName" - custom mapping the database to the OData schema.
 
-For additional customization of tables and foreign keys names, used [InformationSchemaMapping.json](https://github.com/voronov-maxim/OdataToEntity/blob/master/test/OdataToEntity.Test.DynamicDataContext.AspServer/InformationSchemaMapping.json) file is a serialized class [InformationSchemaMapping](https://github.com/voronov-maxim/OdataToEntity/blob/master/source/OdataToEntity.EfCore.DynamicDataContext/InformationSchema/TableMapping.cs).
+For additional customization of tables and foreign keys names, used [InformationSchemaMapping.json](https://github.com/voronov-maxim/OdataToEntity/blob/master/test/OdataToEntity.Test.DynamicDataContext.AspServer/InformationSchemaMapping.json) file is a serialized class [InformationSchemaMapping](https://github.com/voronov-maxim/OdataToEntity/blob/master/source/OdataToEntity.EfCore.DynamicDataContext/InformationSchema/TableMapping.cs).  
 
-An example for use in your code
+**An example for use in your code**
 ```cs
 //Load our schema mappings (optional)
 InformationSchemaMapping informationSchemaMapping = GetMappings();
