@@ -4,8 +4,9 @@ For create server from only connection string, add reference to project \source\
 ```cs
 public void Configure(IApplicationBuilder app)
 {
-    var schemaFactory = new DynamicSchemaFactory("sqlserver", "Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
-    using (ProviderSpecificSchema providerSchema = schemaFactory.CreateSchema(useRelationalNulls: true))
+    var optionsBuilder = new DbContextOptionsBuilder<DynamicDbContext>();
+    optionsBuilder = optionsBuilder.UseSqlServer("Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
+    using (ProviderSpecificSchema providerSchema = new SqlServerSchema(optionsBuilder.Options))
     {
         IEdmModel edmModel = DynamicMiddlewareHelper.CreateEdmModel(providerSchema, informationSchemaMapping: null);
         app.UseOdataToEntityMiddleware<OePageMiddleware>("/api", edmModel);
@@ -16,8 +17,9 @@ public void Configure(IApplicationBuilder app)
 ```cs
 public void Configure(IApplicationBuilder app)
 {
-    var schemaFactory = new DynamicSchemaFactory("postgresql", "Host=localhost;Port=5432;Database=OdataToEntity;Pooling=true");
-    using (ProviderSpecificSchema providerSchema = schemaFactory.CreateSchema(useRelationalNulls: true))
+    var optionsBuilder = new DbContextOptionsBuilder<DynamicDbContext>();
+    optionsBuilder = optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=OdataToEntity;Pooling=true");
+    using (ProviderSpecificSchema providerSchema = new PostgreSqlSchema(optionsBuilder.Options))
     {
         IEdmModel edmModel = DynamicMiddlewareHelper.CreateEdmModel(providerSchema, informationSchemaMapping: null);
         app.UseOdataToEntityMiddleware<OePageMiddleware>("/api", edmModel);
@@ -28,8 +30,9 @@ public void Configure(IApplicationBuilder app)
 ```cs
 public void Configure(IApplicationBuilder app)
 {
-    var schemaFactory = new DynamicSchemaFactory("mysql", "server=localhost;database=dbo;user=root;password=123456");
-    using (ProviderSpecificSchema providerSchema = schemaFactory.CreateSchema(useRelationalNulls: true))
+    var optionsBuilder = new DbContextOptionsBuilder<DynamicDbContext>();
+    optionsBuilder = optionsBuilder.UseMySql("server=localhost;database=dbo;user=root;password=123456");
+    using (ProviderSpecificSchema providerSchema = new MySqlSchema(optionsBuilder.Options))
     {
         IEdmModel edmModel = DynamicMiddlewareHelper.CreateEdmModel(providerSchema, informationSchemaMapping: null);
         app.UseOdataToEntityMiddleware<OePageMiddleware>("/api", edmModel);
@@ -63,11 +66,14 @@ For additional customization of tables and foreign keys names, used [Information
 //Load our schema mappings (optional)
 InformationSchemaMapping informationSchemaMapping = GetMappings();
 
-var optionsFactory = new DynamicSchemaFactory("sqlserver", @"Server=.\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
-//create database schema
-using (ProviderSpecificSchema providerSchema = optionsFactory.CreateSchema(useRelationalNulls: true))
+//Configure context
+var optionsBuilder = new DbContextOptionsBuilder<DynamicDbContext>();
+optionsBuilder = optionsBuilder.UseSqlServer("Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
+//Create database schema
+using (ProviderSpecificSchema providerSchema = new SqlServerSchema(optionsBuilder.Options))
 using (var metadataProvider = providerSchema.CreateMetadataProvider(informationSchemaMapping))
 {
+    //Create ef entity types manager
     DynamicTypeDefinitionManager typeDefinitionManager = DynamicTypeDefinitionManager.Create(metadataProvider);
     //Create adapter data access
     var dataAdapter = new DynamicDataAdapter(typeDefinitionManager);
