@@ -69,6 +69,8 @@ InformationSchemaMapping informationSchemaMapping = GetMappings();
 //Configure context
 var optionsBuilder = new DbContextOptionsBuilder<DynamicDbContext>();
 optionsBuilder = optionsBuilder.UseSqlServer("Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
+
+IEdmModel dynamicEdmModel;
 //Create database schema
 using (ProviderSpecificSchema providerSchema = new SqlServerSchema(optionsBuilder.Options))
 using (var metadataProvider = providerSchema.CreateMetadataProvider(informationSchemaMapping))
