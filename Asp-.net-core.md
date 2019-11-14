@@ -4,12 +4,13 @@ Server Asp mvc .net core - test\OdataToEntity.Test.Asp\OdataToEntity.Test.AspMvc
 ```cs
 public void ConfigureServices(IServiceCollection services)
 {
-    var dataAdapter = new OrderDataAdapter(true, true, null);
+    var dataAdapter = new OrderDataAdapter(true, true);
     services.AddOdataToEntityMvc(dataAdapter.BuildEdmModelFromEfCoreModel());
 }
 public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
-    app.UseMvc(routes => routes.AddOdataToEntityRoute());
+    app.UseRouting();
+    app.UseEndpoints(b => b.MapControllers());
 }
 ```
 
@@ -28,8 +29,8 @@ public sealed class OrdersController
     {
         var parser = new OeAspQueryParser(_httpContextAccessor.HttpContext);
         Model.OrderContext orderContext = parser.GetDbContext<Model.OrderContext>();
-        IAsyncEnumerable<Model.Order> orders = parser.ExecuteReader<Model.Order>(orderContext.Orders.Where(o => o.Id > 0));
-        List<Model.Order> orderList = await orders.OrderBy(o => o.Id).ToList();
+        IAsyncEnumerable<Model.Order> orders = parser.ExecuteReader<Model.Order>(orderContext.Orders.AsQueryable().Where(o => o.Id > 0));
+        List<Model.Order> orderList = await orders.OrderBy(o => o.Id).ToListAsync();
         return parser.OData(orderList);
     }
 }
