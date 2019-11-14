@@ -21,10 +21,15 @@ IEdmModel edmModel = dataAdapter.BuildEdmModelFromEfCoreModel();
 var parser = new OeGraphqlParser(edmModel);
 
 //get graphql result
-ExecutionResult result = await parser.Execute(query);
+ExecutionResult executionResult = await parser.Execute(query);
 //serialize json
-String json = new DocumentWriter(true).Write(result);
-Console.WriteLine(json);
+using (var stream = new MemoryStream())
+{
+    await new DocumentWriter(true).WriteAsync(stream, executionResult);
+    stream.Position = 0;
+    using (var reader = new StreamReader(stream))
+        Console.WriteLine(reader.ReadToEnd());
+}
 ```
 
 GraphQL query translate to OData query:  
