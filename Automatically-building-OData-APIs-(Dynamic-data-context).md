@@ -63,16 +63,11 @@ For additional customization of tables and foreign keys names, used [Information
 //Load our schema mappings (optional)
 InformationSchemaMapping informationSchemaMapping = GetMappings();
 
-//Configure context
-var optionsBuilder = new DbContextOptionsBuilder<DynamicDbContext>();
-optionsBuilder = optionsBuilder.UseSqlServer("Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
-
-IEdmModel dynamicEdmModel;
+var optionsFactory = new DynamicSchemaFactory("sqlserver", @"Server=.\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;");
 //create database schema
-using (ProviderSpecificSchema providerSchema = new SqlServerSchema(optionsBuilder.Options))
+using (ProviderSpecificSchema providerSchema = optionsFactory.CreateSchema(useRelationalNulls: true))
 using (var metadataProvider = providerSchema.CreateMetadataProvider(informationSchemaMapping))
 {
-    //create ef entity types manager
     DynamicTypeDefinitionManager typeDefinitionManager = DynamicTypeDefinitionManager.Create(metadataProvider);
     //Create adapter data access
     var dataAdapter = new DynamicDataAdapter(typeDefinitionManager);
