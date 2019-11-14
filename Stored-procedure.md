@@ -1,6 +1,6 @@
 ```c#
 //Create adapter data access, where OrderContext your DbContext
-var dataAdapter = new OeEfCoreDataAdapter<Model.OrderContext>();
+var dataAdapter = new OeEfCoreDataAdapter<Model.OrderContext>(OrderContextOptions.Create(useRelationalNulls: true));
 //Create query parser
 var parser = new OeParser(new Uri("http://dummy"), dataAdapter.BuildEdmModel());
 //The result of the stored procedure
