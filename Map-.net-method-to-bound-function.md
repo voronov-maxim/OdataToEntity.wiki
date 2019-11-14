@@ -12,7 +12,7 @@ public static IEnumerable<Order> BoundFunction(Db.OeBoundFunctionParameter<Custo
 
     //apply query part after bound function - $expand=Customer,Items&$select=Name
     IQueryable result = boundParameter.ApplySelect(orders, orderContext);
-    List<Order> orderList = boundParameter.Materialize(result).ToList().GetAwaiter().GetResult();
+    List<Order> orderList = boundParameter.Materialize(result).ToListAsync().GetAwaiter().GetResult();
 
     boundParameter.CloseDataContext(orderContext);
     return orderList;
