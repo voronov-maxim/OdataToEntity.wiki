@@ -19,3 +19,5 @@ public void Configure(IApplicationBuilder app)
 }
 ```
 OePageMiddleware add endpoint *$json-schema* like http://localhost:5000/api/$json-schema.
+
+Generating code javascript, typescript, c# from json schema, recommended way to use [quicktype](https://github.com/quicktype/quicktype).
