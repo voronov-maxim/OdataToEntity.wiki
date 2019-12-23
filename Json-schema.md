@@ -1,3 +1,4 @@
+From code:
 ```cs
 var dataAdapter = new OeEfCoreDataAdapter<OrderContext>(OrderContextOptions.Create(true));
 var generator = new OeJsonSchemaGenerator(dataAdapter.BuildEdmModel());
@@ -8,3 +9,13 @@ using (var utf8Json = new MemoryStream())
     Console.WriteLine(new StreamReader(utf8Json).ReadToEnd());
 }
 ```
+
+Asp .net core:
+```cs
+public void Configure(IApplicationBuilder app)
+{
+    var dataAdapter = new OrderDataAdapter(true, true);
+    app.UseOdataToEntityMiddleware<OePageMiddleware>("/api", dataAdapter.BuildEdmModelFromEfCoreModel());
+}
+```
+OePageMiddleware add endpoint *$json-schema* like http://localhost:5000/api/$json-schema.
