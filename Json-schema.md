@@ -1,3 +1,18 @@
+From file:
+```cs
+IEdmModel edmModel;
+using (var reader = XmlReader.Create("edmx_schema.xml"))
+    edmModel = CsdlReader.Parse(reader);
+
+var generator = new OeJsonSchemaGenerator(edmModel);
+using (var utf8Json = new MemoryStream())
+{
+    generator.Generate(utf8Json);
+    utf8Json.Position = 0;
+    File.WriteAllBytes("json_schema.json", utf8Json.ToArray());
+}
+```
+
 From code:
 ```cs
 var dataAdapter = new OeEfCoreDataAdapter<OrderContext>(OrderContextOptions.Create(true));
