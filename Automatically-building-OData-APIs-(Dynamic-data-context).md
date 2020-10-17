@@ -50,13 +50,17 @@ Http server configuration is done through the [appsettings.json](https://github.
     "Provider": "sqlserver",
     "ConnectionString": "Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;",
     "UseRelationalNulls": true,
+    "IncludedSchemas": [ "dbo", "test" ],
+    "ExcludedSchemas": null,
     "InformationSchemaMappingFileName": "InformationSchemaMapping.json"
   }
 ```
 "BasePath" - base path in the server URL.  
 "Provider" - database type, possible values mysql, postgresql, sqlserver.  
 "ConnectionString" - connection string to the database.  
-"UseRelationalNulls" - indicates whether or not to use relational database semantics when comparing null values.  
+"UseRelationalNulls" - indicates whether or not to use relational database semantics when comparing null values.   
+"IncludedSchemas" - list of schemas to select, option applied only if is is not empty. Mutually exclusive with option ExcludedSchemas.  
+"ExcludedSchemas" - list of schemas to exclude from select, option applied only if is is not empty. Mutually exclusive with option IncludedSchemas.  
 "InformationSchemaMappingFileName" - custom mapping the database to the OData schema.
 
 For additional customization of tables and foreign keys names, used [InformationSchemaMapping.json](https://github.com/voronov-maxim/OdataToEntity/blob/master/test/OdataToEntity.Test.DynamicDataContext.AspServer/InformationSchemaMapping.json) file is a serialized class [InformationSchemaMapping](https://github.com/voronov-maxim/OdataToEntity/blob/master/source/OdataToEntity.EfCore.DynamicDataContext/InformationSchema/TableMapping.cs).  
