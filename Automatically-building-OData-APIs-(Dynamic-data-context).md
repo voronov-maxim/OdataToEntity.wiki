@@ -50,6 +50,7 @@ Http server configuration is done through the [appsettings.json](https://github.
     "Provider": "sqlserver",
     "ConnectionString": "Server=.\\sqlexpress;Initial Catalog=OdataToEntity;Trusted_Connection=Yes;",
     "UseRelationalNulls": true,
+    "DefaultSchema": "dbo",
     "IncludedSchemas": [ "dbo", "test" ],
     "ExcludedSchemas": null,
     "Filter": "all",
@@ -60,6 +61,7 @@ Http server configuration is done through the [appsettings.json](https://github.
 "Provider" - database type, possible values mysql, postgresql, sqlserver.  
 "ConnectionString" - connection string to the database.  
 "UseRelationalNulls" - indicates whether or not to use relational database semantics when comparing null values.  
+"DefaultSchema": - for tables containing this schema, the entity set name will be generated without the schema name prefix.
 "IncludedSchemas" - list of schemas to select, option applied only if is is not empty. Mutually exclusive with option ExcludedSchemas.  
 "ExcludedSchemas" - list of schemas to exclude from select, option applied only if is is not empty. Mutually exclusive with option IncludedSchemas.  
 "Filter" - **all**: use all database objects, **mapping**: only objects listed in InformationSchemaMapping.json.  
