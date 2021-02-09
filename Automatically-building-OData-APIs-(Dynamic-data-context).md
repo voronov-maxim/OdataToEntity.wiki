@@ -72,7 +72,7 @@ For additional customization of tables and foreign keys names, used [Information
 **An example for use in your code**
 ```cs
 //Load our schema mappings (optional)
-InformationSchemaMapping informationSchemaMapping = GetMappings();
+InformationSchemaSettings informationSchemaSettings = GetSettings();
 
 //Configure context
 var optionsBuilder = new DbContextOptionsBuilder<DynamicDbContext>();
@@ -81,10 +81,10 @@ optionsBuilder = optionsBuilder.UseSqlServer("Server=.\\sqlexpress;Initial Catal
 IEdmModel dynamicEdmModel;
 //Create database schema
 using (ProviderSpecificSchema providerSchema = new SqlServerSchema(optionsBuilder.Options))
-using (var metadataProvider = providerSchema.CreateMetadataProvider(informationSchemaMapping))
+using (var metadataProvider = providerSchema.CreateMetadataProvider(informationSchemaSettings))
 {
     //Create ef entity types manager
-    DynamicTypeDefinitionManager typeDefinitionManager = DynamicTypeDefinitionManager.Create(metadataProvider);
+    DynamicTypeDefinitionManager typeDefinitionManager = new DynamicTypeDefinitionManagerFactory().Create(metadataProvider);
     //Create adapter data access
     var dataAdapter = new DynamicDataAdapter(typeDefinitionManager);
     //Build OData edm model
